@@ -2474,6 +2474,7 @@ namespace FamiStudio
         private void Sequencer_PatternClicked(int channelIdx, int patternIdx, bool setActive)
         {
             selectedChannelIndex = channelIdx;
+            PianoRoll.ResetChannelScroll(); // Ensure scroll goes to the selected pattern index.
             PianoRoll.StartEditChannel(channelIdx, patternIdx);
             if (setActive)
                 SetActiveControl(PianoRoll);
